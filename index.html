@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Опрос: шаги за день</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card hero">
+      <div>
+        <p class="eyebrow">Мини-опрос</p>
+        <h1>Сколько шагов вы прошли сегодня?</h1>
+        <p class="lead">
+          Заполните короткую форму. Ответ сохранится в браузере, а общая статистика будет доступна на отдельной странице.
+        </p>
+      </div>
+      <a class="secondary-link" href="stats.html">Смотреть статистику →</a>
+    </section>
+
+    <section class="card">
+      <form id="stepsForm" class="form">
+        <label>
+          Ваше имя или ник
+          <input id="name" type="text" placeholder="Например, Анна" required />
+        </label>
+
+        <label>
+          Дата
+          <input id="date" type="date" required />
+        </label>
+
+        <label>
+          Количество шагов за день
+          <input id="steps" type="number" min="0" max="100000" step="1" placeholder="Например, 8500" required />
+        </label>
+
+        <label>
+          Как вы оцениваете активность дня?
+          <select id="mood" required>
+            <option value="">Выберите вариант</option>
+            <option value="Низкая активность">Низкая активность</option>
+            <option value="Обычный день">Обычный день</option>
+            <option value="Активный день">Активный день</option>
+            <option value="Очень активный день">Очень активный день</option>
+          </select>
+        </label>
+
+        <button type="submit">Сохранить ответ</button>
+      </form>
+
+      <p id="message" class="message" aria-live="polite"></p>
+    </section>
+
+    <section class="card muted">
+      <h2>Как это работает</h2>
+      <p>
+        В этой демоверсии данные сохраняются в <code>localStorage</code>, то есть только в вашем браузере.
+        Для настоящего публичного опроса нужно заменить хранение на Firebase, Supabase или другую базу данных.
+      </p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Статистика по шагам</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="card hero">
+      <div>
+        <p class="eyebrow">Итоги опроса</p>
+        <h1>Статистика по шагам</h1>
+        <p class="lead">
+          Здесь отображаются среднее, минимум, максимум и дополнительные показатели по всем сохранённым ответам.
+        </p>
+      </div>
+      <a class="secondary-link" href="index.html">← Вернуться к опросу</a>
+    </section>
+
+    <section id="emptyState" class="card empty hidden">
+      <h2>Пока нет данных</h2>
+      <p>Сначала добавьте хотя бы один ответ на странице опроса.</p>
+      <a class="button-link" href="index.html">Добавить ответ</a>
+    </section>
+
+    <section id="statsContent" class="hidden">
+      <section class="stats-grid">
+        <article class="stat-card">
+          <span>Ответов</span>
+          <strong id="totalCount">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Среднее</span>
+          <strong id="averageSteps">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Минимум</span>
+          <strong id="minSteps">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Максимум</span>
+          <strong id="maxSteps">0</strong>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Дополнительная аналитика</h2>
+        <div class="insights">
+          <p><b>Медиана:</b> <span id="medianSteps"></span></p>
+          <p><b>Суммарно все участники прошли:</b> <span id="sumSteps"></span></p>
+          <p><b>Доля дней с нормой 10 000+ шагов:</b> <span id="goalShare"></span></p>
+          <p><b>Самый активный участник:</b> <span id="topUser"></span></p>
+          <p><b>Самая частая самооценка активности:</b> <span id="popularMood"></span></p>
+          <p><b>Оценка общей активности:</b> <span id="activityLevel"></span></p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h2>Распределение по категориям</h2>
+          <button id="clearData" class="danger" type="button">Очистить демо-данные</button>
+        </div>
+
+        <div class="bars">
+          <div class="bar-row">
+            <span>0–4 999</span>
+            <div class="bar-bg"><div id="barLow" class="bar-fill"></div></div>
+            <b id="lowCount">0</b>
+          </div>
+          <div class="bar-row">
+            <span>5 000–9 999</span>
+            <div class="bar-bg"><div id="barMedium" class="bar-fill"></div></div>
+            <b id="mediumCount">0</b>
+          </div>
+          <div class="bar-row">
+            <span>10 000–14 999</span>
+            <div class="bar-bg"><div id="barGood" class="bar-fill"></div></div>
+            <b id="goodCount">0</b>
+          </div>
+          <div class="bar-row">
+            <span>15 000+</span>
+            <div class="bar-bg"><div id="barHigh" class="bar-fill"></div></div>
+            <b id="highCount">0</b>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Последние ответы</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Дата</th>
+                <th>Имя</th>
+                <th>Шаги</th>
+                <th>Самооценка</th>
+              </tr>
+            </thead>
+            <tbody id="answersTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="stats.js"></script>
+</body>
+</html>
